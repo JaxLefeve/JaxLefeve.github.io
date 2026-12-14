@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>You're unsubscribed · InLoop</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3eee4;
+      color: #1c1915;
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    main { max-width: 26rem; margin: 0 auto; padding: 40px 20px 48px; text-align: center; }
+    .mark { color: #3d5a45; font-weight: 650; letter-spacing: 0.01em; text-align: left; }
+    .badge {
+      width: 72px; height: 72px; margin: 28px auto 8px; border-radius: 50%;
+      background: #3d5a45; color: #f8f4ec;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; line-height: 1;
+    }
+    h1 { font-family: Georgia, "Iowan Old Style", Palatino, serif; font-weight: 500; font-size: 2.4rem; line-height: 1.1; margin: 12px 0 20px; }
+    p { margin: 0 0 12px; }
+    ol { list-style: none; counter-reset: step; padding: 0; margin: 0 0 28px; text-align: left; }
+    li {
+      counter-increment: step;
+      display: flex; align-items: flex-start; gap: 14px;
+      background: #fbf8f2; border: 1px solid #e2dacb; border-radius: 14px;
+      padding: 14px 16px; margin: 0 0 10px;
+    }
+    li::before {
+      content: counter(step);
+      flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%;
+      background: #3d5a45; color: #f8f4ec; font-weight: 650;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+    .open {
+      display: block; width: 100%;
+      background: #3d5a45; color: #f8f4ec; text-decoration: none;
+      font-weight: 650; font-size: 1.15rem;
+      padding: 16px 20px; border-radius: 14px;
+    }
+    .note { color: #5c564c; font-size: 0.95rem; margin-top: 14px; }
+    .links { margin-top: 36px; font-size: 0.95rem; }
+    a { color: #3d5a45; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">InLoop</div>
+
+    <section id="ok">
+      <div class="badge" aria-hidden="true">&#10003;</div>
+      <h1>You're unsubscribed</h1>
+      <p>You won't get the Saturday weekly recap email anymore. Everything in your InLoop app stays the same.</p>
+      <ol>
+        <li><span>Changed your mind? Open InLoop, go to Settings, and turn on "Weekly email recap".</span></li>
+      </ol>
+      <a class="open" href="inloop://">Open InLoop</a>
+      <p class="note">If the button doesn't open the app, just open InLoop from your home screen.</p>
+    </section>
+
+    <section id="problem" hidden>
+      <h1 style="margin-top: 28px;">We couldn't use this link</h1>
+      <p>This unsubscribe link wasn't recognized. It may be from an old email.</p>
+      <ol>
+        <li><span>Open the InLoop app and go to Settings.</span></li>
+        <li><span>Turn off "Weekly email recap". That stops the email right away.</span></li>
+      </ol>
+      <a class="open" href="inloop://">Open InLoop</a>
+      <p class="note">If the button doesn't open the app, just open InLoop from your home screen.</p>
+    </section>
+
+    <p class="links"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+  </main>
+  <script>
+    (function () {
+      if (/[?&]error=/.test(window.location.search || "")) {
+        document.getElementById("ok").hidden = true;
+        document.getElementById("problem").hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
